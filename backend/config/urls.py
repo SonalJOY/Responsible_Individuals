@@ -2,13 +2,14 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from apps.core.views import AdminDashboardStatsView
+from apps.core.views import AdminDashboardStatsView, HealthCheckView
 
 admin.site.site_header = "Responsible Individuals Administration"
 admin.site.site_title = "Responsible Individuals Admin Portal"
 admin.site.index_title = "Platform Operations & Content Management"
 
 api_v1_patterns = [
+    path('health/', HealthCheckView.as_view(), name='health-check'),
     path('auth/', include('apps.accounts.urls', namespace='accounts')),
     path('cms/', include('apps.cms.urls', namespace='cms')),
     path('impact/', include('apps.impact.urls', namespace='impact')),

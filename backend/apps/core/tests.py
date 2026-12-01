@@ -37,6 +37,11 @@ class CorePlatformAPITests(TestCase):
             beneficiaries_count=500
         )
 
+    def test_health_check_endpoint(self):
+        response = self.client.get('/api/v1/health/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json(), {"status": "healthy", "service": "ri-backend"})
+
     def test_impact_statistics_endpoint(self):
         response = self.client.get('/api/v1/impact/statistics/')
         self.assertEqual(response.status_code, status.HTTP_200_OK)

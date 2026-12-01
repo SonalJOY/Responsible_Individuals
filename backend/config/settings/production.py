@@ -1,27 +1,46 @@
 import os
+import dj_database_url
 from .base import *
 
 DEBUG = False
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'responsibleindividuals.org,api.responsibleindividuals.org').split(',')
 
-# PostgreSQL Configuration
-DB_NAME = os.environ.get('POSTGRES_DB', 'responsible_individuals')
-DB_USER = os.environ.get('POSTGRES_USER', 'postgres')
-DB_PASSWORD = os.environ.get('POSTGRES_PASSWORD', '')
-DB_HOST = os.environ.get('POSTGRES_HOST', 'localhost')
-DB_PORT = os.environ.get('POSTGRES_PORT', '5432')
+# Database Configuration
+DATABASE_URL = os.environ.get('DATABASE_URL')
+DB_CONN_MAX_AGE = int(os.environ.get('DB_CONN_MAX_AGE', 600))
+DB_SSLMODE = os.environ.get('DB_SSLMODE', 'require')
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': DB_NAME,
-        'USER': DB_USER,
-        'PASSWORD': DB_PASSWORD,
-        'HOST': DB_HOST,
-        'PORT': DB_PORT,
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=DB_CONN_MAX_AGE,
+            ssl_require=True,
+        )
     }
-}
+else:
+    # Fallback to discrete PostgreSQL environment variables
+    DB_NAME = os.environ.get('POSTGRES_DB', 'responsible_individuals')
+    DB_USER = os.environ.get('POSTGRES_USER', 'postgres')
+    DB_PASSWORD = os.environ.get('POSTGRES_PASSWORD', '')
+    DB_HOST = os.environ.get('POSTGRES_HOST', 'localhost')
+    DB_PORT = os.environ.get('POSTGRES_PORT', '5432')
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': DB_NAME,
+            'USER': DB_USER,
+            'PASSWORD': DB_PASSWORD,
+            'HOST': DB_HOST,
+            'PORT': DB_PORT,
+            'CONN_MAX_AGE': DB_CONN_MAX_AGE,
+            'OPTIONS': {
+                'sslmode': DB_SSLMODE,
+            },
+        }
+    }
 
 # Static file serving with WhiteNoise
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')

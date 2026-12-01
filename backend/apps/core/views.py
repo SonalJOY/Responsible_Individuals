@@ -1,4 +1,26 @@
 from rest_framework.views import APIView
+from django.http import JsonResponse
+from rest_framework.permissions import AllowAny
+
+
+class HealthCheckView(APIView):
+    """
+    Unauthenticated, database-independent health check endpoint for container
+    orchestration and monitoring (e.g. Render, Kubernetes).
+    """
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request, *args, **kwargs):
+        return JsonResponse(
+            {
+                "status": "healthy",
+                "service": "ri-backend",
+            },
+            status=200,
+        )
+
+
 from rest_framework.response import Response
 from django.db.models import Sum, Count
 from apps.accounts.permissions import IsAdminUserOrStaff
