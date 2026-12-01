@@ -57,11 +57,10 @@ export default function Footer() {
             <h4 className="footer-heading">Platform</h4>
             <ul className="footer-links">
               <li><Link to="/about">Our Story & Mission</Link></li>
-              <li><Link to="/projects">Featured Projects</Link></li>
-              <li><Link to="/impact">Impact Dashboard</Link></li>
-              <li><Link to="/stories">Stories of Change</Link></li>
+              <li><Link to="/projects">Community Projects</Link></li>
               <li><Link to="/events">Events & Cleanup Drives</Link></li>
               <li><Link to="/gallery">Photo & Video Gallery</Link></li>
+              <li><Link to="/volunteer">Volunteer With Us</Link></li>
             </ul>
           </div>
 
@@ -108,13 +107,13 @@ export default function Footer() {
 
             <div className="footer-contact-info">
               <div className="contact-line">
-                <MapPin size={15} /> <span>Indiranagar, Bengaluru, KA 560038</span>
+                <MapPin size={15} /> <span>#48, 5th B Cross, Near Kabir Mutt, Kengeri Satellite Town, Bengaluru 560060</span>
               </div>
               <div className="contact-line">
-                <Mail size={15} /> <span>connect@responsibleindividuals.org</span>
+                <Mail size={15} /> <span>theresponsibleindividuals@gmail.com</span>
               </div>
               <div className="contact-line">
-                <Phone size={15} /> <span>+91 80 4123 4567</span>
+                <Phone size={15} /> <span>+91 99000 16979 / +91 78992 77968</span>
               </div>
             </div>
           </div>

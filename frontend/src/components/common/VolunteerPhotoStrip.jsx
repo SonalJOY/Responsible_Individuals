@@ -216,27 +216,24 @@ export default function VolunteerPhotoStrip({ onExploreRoles }) {
                   {/* Content Column (Testimonial Narrative) */}
                   <div className="timeline-col timeline-col-content">
                     <article className="timeline-content-card">
-                      {/* Status Verification Badge */}
-                      <div className="timeline-meta-header">
-                        {!story.isPlaceholder ? (
-                          <span className="timeline-status-pill verified">
-                            <CheckCircle2 size={13} />
-                            <span>{story.statusLabel || 'Verified Testimonial'}</span>
-                          </span>
-                        ) : (
-                          <span className="timeline-status-pill upcoming">
-                            <Clock size={13} />
-                            <span>{story.statusLabel || 'Volunteer Story in Progress'}</span>
-                          </span>
-                        )}
+                      {/* Status Verification Badge & Location (Rendered only when authentic metadata is present) */}
+                      {(story.statusLabel || story.location) && (
+                        <div className="timeline-meta-header">
+                          {story.statusLabel && (
+                            <span className={`timeline-status-pill ${story.isPlaceholder ? 'upcoming' : 'verified'}`}>
+                              {!story.isPlaceholder ? <CheckCircle2 size={13} /> : <Clock size={13} />}
+                              <span>{story.statusLabel}</span>
+                            </span>
+                          )}
 
-                        {story.location && (
-                          <span className="timeline-location-pill">
-                            <MapPin size={13} />
-                            <span>{story.location}</span>
-                          </span>
-                        )}
-                      </div>
+                          {story.location && (
+                            <span className="timeline-location-pill">
+                              <MapPin size={13} />
+                              <span>{story.location}</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
 
                       {/* Volunteer / Cohort Title */}
                       <h3 className="timeline-author-name">{story.name}</h3>
@@ -349,11 +346,12 @@ export default function VolunteerPhotoStrip({ onExploreRoles }) {
               {/* Text Column */}
               <div className="timeline-modal-body">
                 <div className="timeline-modal-header">
-                  <span className={`timeline-status-pill ${selectedStory.isPlaceholder ? 'upcoming' : 'verified'}`}>
-                    {!selectedStory.isPlaceholder 
-                      ? (selectedStory.statusLabel || 'Verified Testimonial') 
-                      : (selectedStory.statusLabel || 'Volunteer Story in Progress')}
-                  </span>
+                  {selectedStory.statusLabel && (
+                    <span className={`timeline-status-pill ${selectedStory.isPlaceholder ? 'upcoming' : 'verified'}`}>
+                      {!selectedStory.isPlaceholder ? <CheckCircle2 size={13} /> : <Clock size={13} />}
+                      <span>{selectedStory.statusLabel}</span>
+                    </span>
+                  )}
                   <h3 id="modal-story-title" className="timeline-modal-title">{selectedStory.name}</h3>
                   <p className="timeline-modal-role">{selectedStory.role}</p>
                 </div>

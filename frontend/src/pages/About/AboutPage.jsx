@@ -359,12 +359,18 @@ export default function AboutPage() {
     },
   ];
 
-  // Authentic Leadership & Governance (Chetan, Manoj Pawar, Mansa, Praveen, Shabarish S)
+  // Authentic Leadership & Governance (11 Stewards)
   const leadershipTeam = [
     {
-      id: 'chetan',
-      name: 'Chetan',
-      image: '/images/leadership/Chetan.jpeg',
+      id: 'chetan-an',
+      name: 'Chetan AN',
+      image: '/images/leadership/Chetan AN.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'manasa-chetan',
+      name: 'Manasa Chetan',
+      image: '/images/leadership/Mansa Chetan.jpeg',
       objectPosition: 'center 20%',
     },
     {
@@ -374,21 +380,51 @@ export default function AboutPage() {
       objectPosition: 'center 15%',
     },
     {
-      id: 'mansa',
-      name: 'Mansa',
-      image: '/images/leadership/Mansa.jpeg',
-      objectPosition: 'center 20%',
-    },
-    {
-      id: 'praveen',
-      name: 'Praveen',
-      image: '/images/leadership/Praveen.jpeg',
+      id: 'praveen-kumar-v',
+      name: 'Praveen Kumar V',
+      image: '/images/leadership/Praveen Kumar V.jpeg',
       objectPosition: 'center 18%',
     },
     {
       id: 'shabarish-s',
       name: 'Shabarish S',
       image: '/images/leadership/Shabarish S.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'impashree-shetty',
+      name: 'Impashree Shetty',
+      image: '/images/leadership/Impashree Shetty.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'anitha-j',
+      name: 'Anitha J',
+      image: '/images/leadership/Anitha J.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'chandana-shankar',
+      name: 'Chandana Shankar',
+      image: '/images/leadership/Chandana Shankar.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'vanitha-r',
+      name: 'Vanitha R',
+      image: '/images/leadership/Vanitha R.jpeg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'bhagyashree',
+      name: 'Bhagyashree',
+      image: '/images/leadership/Bhagyashree.jpg',
+      objectPosition: 'center 20%',
+    },
+    {
+      id: 'prashanth',
+      name: 'Prashanth',
+      image: '/images/leadership/Prashanth.jpeg',
       objectPosition: 'center 20%',
     },
   ];
@@ -887,7 +923,7 @@ export default function AboutPage() {
                 &ldquo;To create a world where every life we touch is empowered, nurtured, and inspired to thrive.&rdquo;
               </h3>
               <p className="vmp-support-text">
-                We believe enduring change starts with compassion and sustained accountability, empowering rural communities to shape their own ecological and educational destiny.
+                We believe that true change begins with compassion and responsibility. Our vision is to be a catalyst for positive impact, thereby igniting waves of change.
               </p>
               <div className="vmp-watermark" aria-hidden="true">VISION</div>
             </motion.div>
@@ -904,11 +940,8 @@ export default function AboutPage() {
                 <Users size={14} />
                 <span>THE MISSION</span>
               </div>
-              <h3 className="vmp-statement-text">
-                &ldquo;Transforming every individual into a Responsible Individual.&rdquo;
-              </h3>
-              <p className="vmp-support-text">
-                Building an open, verifiable platform uniting citizen volunteers, CSR partners, and rural committees in disciplined execution toward lasting community transformation.
+              <p className="vmp-statement-text vmp-statement-text--mission">
+                &ldquo;Build a platform that brings together passionate volunteers who believe in giving back to the community. Through collaboration and shared purpose, we aim to inspire one another and nurture a culture of responsibility&mdash;transforming every individual into a Responsible Individual.&rdquo;
               </p>
               <div className="vmp-watermark" aria-hidden="true">MISSION</div>
             </motion.div>
@@ -932,9 +965,6 @@ export default function AboutPage() {
                   <span className="value-num">01</span>
                   <span className="value-name">Integrity</span>
                 </div>
-                <p className="value-description">
-                  Uncompromising transparency, open ecological data, and unvarnished public accounting in every partnership.
-                </p>
               </motion.div>
 
               <motion.div
@@ -948,9 +978,6 @@ export default function AboutPage() {
                   <span className="value-num">02</span>
                   <span className="value-name">Empathy</span>
                 </div>
-                <p className="value-description">
-                  Listening deeply and co-designing every intervention alongside local teachers, parents, and village committees.
-                </p>
               </motion.div>
 
               <motion.div
@@ -964,9 +991,6 @@ export default function AboutPage() {
                   <span className="value-num">03</span>
                   <span className="value-name">Action</span>
                 </div>
-                <p className="value-description">
-                  Translating good intentions into disciplined, verifiable boots-on-the-ground execution that creates lasting change.
-                </p>
               </motion.div>
             </div>
           </div>

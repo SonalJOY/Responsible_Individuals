@@ -1611,6 +1611,20 @@
   color: var(--color-charcoal-900);
 }
 
+.vmp-statement-text--mission {
+  font-size: clamp(1.15rem, 1.45vw, 1.325rem);
+  font-weight: 600;
+  line-height: 1.62;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .vmp-vision-panel,
+  .vmp-mission-panel {
+    padding: 2.25rem 1.75rem;
+  }
+}
+
 .vmp-support-text {
   font-size: 1rem;
   line-height: 1.68;
@@ -1677,20 +1691,25 @@
   .values-three-columns {
     grid-template-columns: repeat(3, 1fr);
     gap: 3rem;
+    align-items: center;
   }
 }
 
 .value-editorial-column {
   position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0;
 }
 
 @media (min-width: 768px) {
   .value-editorial-column:not(:last-child)::after {
     content: '';
     position: absolute;
-    top: 0;
+    top: 50%;
+    transform: translateY(-50%);
     right: -1.5rem;
-    height: 100%;
+    height: 70%;
     width: 1px;
     background-color: var(--color-neutral-border);
   }
@@ -1700,7 +1719,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.85rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0;
 }
 
 .value-num {
@@ -2792,7 +2811,8 @@
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.portrait-image.leader-chetan {
+.portrait-image.leader-chetan,
+.portrait-image.leader-chetan-an {
   object-position: center 20%;
 }
 
@@ -2800,15 +2820,41 @@
   object-position: center 15%;
 }
 
-.portrait-image.leader-mansa {
+.portrait-image.leader-mansa,
+.portrait-image.leader-manasa-chetan {
   object-position: center 20%;
 }
 
-.portrait-image.leader-praveen {
+.portrait-image.leader-praveen,
+.portrait-image.leader-praveen-kumar-v {
   object-position: center 18%;
 }
 
 .portrait-image.leader-shabarish-s {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-impashree-shetty {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-anitha-j {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-chandana-shankar {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-vanitha-r {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-bhagyashree {
+  object-position: center 20%;
+}
+
+.portrait-image.leader-prashanth {
   object-position: center 20%;
 }
 

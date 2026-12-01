@@ -9,8 +9,7 @@ test('Volunteer Stories Photo Strip & Lightbox Modal Tests (Phase 3B-UI)', async
     assert.ok(volunteerStories.length >= 6, 'Must contain at least 6 volunteer stories for rich strip density');
 
     const requiredFields = [
-      'id', 'name', 'role', 'focusArea', 'focusColor', 
-      'hoursContributed', 'location', 'image', 'quote', 'fullStory'
+      'id', 'name', 'role', 'focusArea', 'focusColor', 'image', 'quote', 'fullStory'
     ];
 
     const uniqueIds = new Set();
@@ -138,17 +137,20 @@ test('Volunteer Stories Photo Strip & Lightbox Modal Tests (Phase 3B-UI)', async
     assert.equal(reducedMotion.overflowX, 'auto');
   });
 
-  await t.test('7. Bharath verified testimonial data and asset integrity', () => {
+  await t.test('7. Prashant (formerly Bharath) verified testimonial data and asset integrity', () => {
+    const prashant = volunteerStories.find((s) => s.name === 'Prashant');
+    assert.ok(prashant, 'Prashant must be present in volunteerStories');
+    assert.equal(prashant.isPlaceholder, false, 'Prashant must be a verified testimonial (isPlaceholder: false)');
+    assert.equal(prashant.statusLabel, 'Verified Testimonial');
+    assert.equal(prashant.role, 'Community Outreach & Field Operations');
+    assert.equal(prashant.image, '/images/Bharath.jpeg');
+    assert.ok(prashant.objectPosition, 'Prashant image must have objectPosition set to avoid facial cropping');
+    assert.ok(prashant.quote.includes('kindness and responsibility'), 'Quote must preserve personal voice');
+    assert.ok(prashant.quote.includes('government schools'), 'Quote must reflect words on government schools');
+    assert.ok(prashant.quote.includes('better tomorrow'), 'Quote must preserve closing sentiment');
+
     const bharath = volunteerStories.find((s) => s.name === 'Bharath');
-    assert.ok(bharath, 'Bharath must be present in volunteerStories');
-    assert.equal(bharath.isPlaceholder, false, 'Bharath must be a verified testimonial (isPlaceholder: false)');
-    assert.equal(bharath.statusLabel, 'Verified Testimonial');
-    assert.equal(bharath.role, 'Community Outreach & Field Operations');
-    assert.equal(bharath.image, '/images/Bharath.jpeg');
-    assert.ok(bharath.objectPosition, 'Bharath image must have objectPosition set to avoid facial cropping');
-    assert.ok(bharath.quote.includes('kindness and responsibility'), 'Quote must preserve personal voice');
-    assert.ok(bharath.quote.includes('government schools'), 'Quote must reflect words on government schools');
-    assert.ok(bharath.quote.includes('better tomorrow'), 'Quote must preserve closing sentiment');
+    assert.equal(bharath, undefined, 'Bharath must no longer be present under that name');
   });
 
   await t.test('8. Neither Chetan nor Meera has a separate card in volunteer stories dataset', () => {
@@ -168,6 +170,19 @@ test('Volunteer Stories Photo Strip & Lightbox Modal Tests (Phase 3B-UI)', async
       assert.ok(story.statusLabel && !story.statusLabel.toLowerCase().includes('coming soon'), `Status label for ${story.name} must be meaningful editorial label`);
       assert.ok(story.placeholderNote && story.placeholderNote.length > 20, `placeholderNote for ${story.name} must be substantial editorial copy`);
     });
+  });
+
+  await t.test('10. Abishek K S authentic testimonial data and asset integrity', () => {
+    const abishek = volunteerStories.find((s) => s.name === 'Abishek K S');
+    assert.ok(abishek, 'Abishek K S must be present in volunteerStories');
+    assert.equal(abishek.isPlaceholder, false, 'Abishek must be an active testimonial (isPlaceholder: false)');
+    assert.equal(abishek.role, 'Website Development & Volunteer');
+    assert.equal(abishek.image, '/images/Abishek K S.jpeg');
+    assert.ok(abishek.quote.includes('My experience with Responsible Individual NGO was incredibly fulfilling'), 'Quote must contain specified testimonial');
+    assert.ok(abishek.quote.includes('developing a website for the organization'), 'Quote must contain website development contribution');
+    assert.ok(abishek.quote.includes('grow both personally and professionally'), 'Quote must preserve closing sentiment');
+    assert.equal(abishek.location, undefined, 'Location must not be invented for Abishek');
+    assert.equal(abishek.statusLabel, undefined, 'Verification status must not be invented for Abishek');
   });
 
 });

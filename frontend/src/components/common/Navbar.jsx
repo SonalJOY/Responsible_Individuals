@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { 
@@ -13,20 +13,70 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { user, logout, isAdmin } = useAuth();
+  const closeTimeoutRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Keyboard accessibility: Escape key closes all open menus
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeMenus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleDropdownEnter = (name) => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setDropdownOpen(name);
+  };
+
+  const handleDropdownLeave = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setDropdownOpen(null);
+    }, 150);
+  };
+
+  const handleDropdownBlur = (e) => {
+    // If focus leaves the entire dropdown wrapper, dismiss dropdown menu
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setDropdownOpen(null);
+    }
+  };
+
   const toggleDropdown = (name) => {
-    setDropdownOpen(dropdownOpen === name ? null : name);
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setDropdownOpen(prev => (prev === name ? null : name));
   };
 
   const closeMenus = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
     setMobileMenuOpen(false);
     setDropdownOpen(null);
   };
@@ -46,7 +96,7 @@ export default function Navbar() {
 
   return (
     <header className={`navbar-container navbar-entrance ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="nav-inner-fluid">
+      <div className="nav-inner nav-inner-fluid">
         {/* Brand Logo with Transparent Background Official Emblem */}
         <Link to="/" className="brand-logo" onClick={closeMenus}>
           <div className="logo-image-wrapper">
@@ -71,13 +121,14 @@ export default function Navbar() {
           {/* About Dropdown with Separate Text Link & Chevron Toggle */}
           <div 
             className="nav-dropdown-wrapper" 
-            onMouseEnter={() => setDropdownOpen('about')} 
-            onMouseLeave={() => setDropdownOpen(null)}
+            onMouseEnter={() => handleDropdownEnter('about')} 
+            onMouseLeave={handleDropdownLeave}
+            onBlur={handleDropdownBlur}
           >
             <div className={`nav-split-link ${location.pathname.startsWith('/about') ? 'active' : ''}`}>
               <Link 
                 to="/about" 
-                className="nav-link nav-split-text"
+                className={`nav-link ${isActive('/about') ? 'active' : ''}`}
                 onClick={closeMenus}
               >
                 About
@@ -86,21 +137,28 @@ export default function Navbar() {
                 type="button"
                 className={`nav-chevron-btn ${dropdownOpen === 'about' ? 'is-open' : ''}`}
                 onClick={(e) => {
-                  e.preventDefault();
                   e.stopPropagation();
                   toggleDropdown('about');
                 }}
                 aria-label="Toggle About submenu"
+                aria-haspopup="true"
                 aria-expanded={dropdownOpen === 'about'}
               >
                 <ChevronDown size={14} className="nav-chevron-icon" />
               </button>
             </div>
             {dropdownOpen === 'about' && (
-              <div className="dropdown-menu">
+              <div 
+                className="dropdown-menu" 
+                role="menu"
+                aria-label="About Submenu"
+                onMouseEnter={() => handleDropdownEnter('about')}
+                onMouseLeave={handleDropdownLeave}
+              >
                 <Link 
                   to="/about#vision" 
                   className="dropdown-item" 
+                  role="menuitem"
                   onClick={(e) => handleDropdownItemClick(e, '/about', '#vision')}
                 >
                   Our Story & Vision
@@ -108,20 +166,23 @@ export default function Navbar() {
                 <Link 
                   to="/about#approach" 
                   className="dropdown-item" 
+                  role="menuitem"
                   onClick={(e) => handleDropdownItemClick(e, '/about', '#approach')}
                 >
-                  8-Step Approach
+                  8-Stage Action Model
                 </Link>
                 <Link 
                   to="/about#leadership" 
                   className="dropdown-item" 
+                  role="menuitem"
                   onClick={(e) => handleDropdownItemClick(e, '/about', '#leadership')}
                 >
-                  Leadership & Team
+                  Leadership Team
                 </Link>
                 <Link 
                   to="/about#csr-partners" 
                   className="dropdown-item" 
+                  role="menuitem"
                   onClick={(e) => handleDropdownItemClick(e, '/about', '#csr-partners')}
                 >
                   CSR & Partners
@@ -138,18 +199,35 @@ export default function Navbar() {
             Impact
           </Link>
 
-          {/* Get Involved Dropdown */}
-          <div className="nav-dropdown-wrapper" onMouseEnter={() => toggleDropdown('involved')} onMouseLeave={() => toggleDropdown(null)}>
-            <button className={`nav-link dropdown-btn ${['/volunteer', '/donate', '/partners', '/events'].includes(location.pathname) ? 'active' : ''}`}>
+          {/* Get Involved Dropdown with hover stability bridge */}
+          <div 
+            className="nav-dropdown-wrapper" 
+            onMouseEnter={() => handleDropdownEnter('involved')} 
+            onMouseLeave={handleDropdownLeave}
+            onBlur={handleDropdownBlur}
+          >
+            <button 
+              type="button"
+              className={`nav-link nav-btn-dropdown ${['/volunteer', '/volunteer-portal', '/donate', '/partners', '/events'].includes(location.pathname) ? 'active' : ''}`}
+              onClick={() => toggleDropdown('involved')}
+              aria-haspopup="true"
+              aria-expanded={dropdownOpen === 'involved'}
+            >
               Get Involved <ChevronDown size={14} />
             </button>
             {dropdownOpen === 'involved' && (
-              <div className="dropdown-menu">
-                <Link to="/volunteer" className="dropdown-item" onClick={closeMenus}>Volunteer With Us</Link>
-                <Link to="/volunteer-portal" className="dropdown-item" onClick={closeMenus}>Volunteer Portal</Link>
-                <Link to="/donate" className="dropdown-item" onClick={closeMenus}>Make a Donation</Link>
-                <Link to="/partners" className="dropdown-item" onClick={closeMenus}>Corporate / CSR Partnerships</Link>
-                <Link to="/events" className="dropdown-item" onClick={closeMenus}>Events & Drives</Link>
+              <div 
+                className="dropdown-menu" 
+                role="menu"
+                aria-label="Get Involved Submenu"
+                onMouseEnter={() => handleDropdownEnter('involved')}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <Link to="/volunteer" className="dropdown-item" role="menuitem" onClick={closeMenus}>Volunteer With Us</Link>
+                <Link to="/volunteer-portal" className="dropdown-item" role="menuitem" onClick={closeMenus}>Volunteer Portal</Link>
+                <Link to="/donate" className="dropdown-item" role="menuitem" onClick={closeMenus}>Make a Donation</Link>
+                <Link to="/partners" className="dropdown-item" role="menuitem" onClick={closeMenus}>Corporate / CSR Partnerships</Link>
+                <Link to="/events" className="dropdown-item" role="menuitem" onClick={closeMenus}>Events & Drives</Link>
               </div>
             )}
           </div>
@@ -234,11 +312,11 @@ export default function Navbar() {
                 </button>
               ) : (
                 <Link to="/login" className="btn btn-secondary mobile-btn" onClick={closeMenus}>
-                  <User size={18} /> Sign In
+                  Sign In
                 </Link>
               )}
-              <Link to="/donate" className="btn-nav-donate mobile-btn-donate" onClick={closeMenus}>
-                <Heart size={18} fill="currentColor" /> Donate Now
+              <Link to="/donate" className="btn btn-primary mobile-btn mobile-btn-donate" onClick={closeMenus}>
+                <Heart size={16} fill="currentColor" /> Donate Now
               </Link>
             </div>
           </div>
@@ -255,12 +333,12 @@ export default function Navbar() {
           margin: 0;
           padding: 0;
           box-sizing: border-box;
-          z-index: 100;
+          z-index: 1000;
           background: rgba(253, 251, 247, 0.94);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--border-subtle);
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         
         /* Subtle Entrance Animation on Load */
@@ -283,19 +361,15 @@ export default function Navbar() {
           box-shadow: 0 8px 24px rgba(8, 41, 31, 0.06);
           border-bottom-color: rgba(232, 226, 214, 0.9);
         }
-        .nav-inner-fluid {
+        .nav-inner {
           width: 100%;
           max-width: 100%;
           padding: 0 clamp(1.5rem, 3.5vw, 4rem);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          height: 82px;
+          height: 78px;
           box-sizing: border-box;
-          transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .navbar-container.scrolled .nav-inner-fluid {
-          height: 70px;
         }
         .brand-logo {
           display: flex;
@@ -305,8 +379,8 @@ export default function Navbar() {
           flex-shrink: 0;
         }
         .logo-image-wrapper {
-          width: 54px;
-          height: 54px;
+          width: 48px;
+          height: 48px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -328,13 +402,13 @@ export default function Navbar() {
         .logo-title {
           font-family: var(--font-heading);
           font-weight: 800;
-          font-size: 1.25rem;
+          font-size: 1.2rem;
           color: var(--charcoal-900);
           letter-spacing: 0.04em;
           line-height: 1.1;
         }
         .logo-subtitle {
-          font-size: 0.78rem;
+          font-size: 0.74rem;
           font-weight: 700;
           color: var(--primary-saffron, #F59E0B);
           letter-spacing: 0.12em;
@@ -353,7 +427,7 @@ export default function Navbar() {
           }
         }
         @media (min-width: 1024px) and (max-width: 1279px) {
-          .nav-inner-fluid {
+          .nav-inner {
             padding: 0 1.25rem;
           }
           .desktop-nav {
@@ -383,14 +457,12 @@ export default function Navbar() {
           }
         }
         .nav-link {
-          font-size: 0.925rem;
+          font-size: 0.92rem;
           font-weight: 600;
-          color: var(--charcoal-700);
-          padding: 0.5rem 0.25rem;
+          color: var(--charcoal-800);
+          text-decoration: none;
           position: relative;
-          background: none;
-          border: none;
-          cursor: pointer;
+          padding: 0.5rem 0.2rem;
           transition: color var(--transition-fast);
         }
         .nav-link:hover, .nav-link.active {
@@ -399,7 +471,7 @@ export default function Navbar() {
         .nav-link.active::after {
           content: '';
           position: absolute;
-          bottom: -2px;
+          bottom: 0;
           left: 0;
           right: 0;
           height: 2px;
@@ -410,12 +482,11 @@ export default function Navbar() {
           display: inline-flex;
           align-items: center;
           position: relative;
-          gap: 0.1rem;
         }
         .nav-split-link.active::after {
           content: '';
           position: absolute;
-          bottom: -2px;
+          bottom: 0;
           left: 0;
           right: 0;
           height: 2px;
@@ -425,19 +496,15 @@ export default function Navbar() {
         .nav-split-link .nav-link.active::after {
           display: none;
         }
-        .nav-split-text {
-          padding-right: 0.1rem;
-          text-decoration: none;
-        }
         .nav-chevron-btn {
+          background: none;
+          border: none;
+          padding: 0.5rem 0.25rem;
+          cursor: pointer;
+          color: var(--charcoal-800);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: none;
-          border: none;
-          color: var(--slate-700);
-          padding: 0.5rem 0.2rem;
-          cursor: pointer;
           transition: color var(--transition-fast);
         }
         .nav-chevron-btn:hover,
@@ -451,33 +518,50 @@ export default function Navbar() {
         .nav-chevron-icon {
           transition: transform var(--transition-fast);
         }
-        .dropdown-btn {
+        .nav-btn-dropdown {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-family: inherit;
           display: inline-flex;
           align-items: center;
-          gap: 0.25rem;
+          gap: 0.35rem;
         }
         .nav-dropdown-wrapper {
           position: relative;
+          display: inline-flex;
+          align-items: center;
         }
         .dropdown-menu {
           position: absolute;
-          top: 100%;
+          top: calc(100% + 4px);
           left: 0;
-          width: 235px;
+          width: 245px;
           background: #FFFFFF;
           border: 1px solid var(--border-subtle);
           border-radius: 16px;
           box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
           padding: 0.5rem 0;
-          z-index: 110;
+          z-index: 1050;
           animation: fadeIn 0.2s ease-out;
+        }
+        /* Invisible hover bridge to eliminate physical hover gap between trigger and panel */
+        .dropdown-menu::before {
+          content: '';
+          position: absolute;
+          top: -16px;
+          left: 0;
+          right: 0;
+          height: 16px;
+          background: transparent;
         }
         .dropdown-item {
           display: block;
-          padding: 0.65rem 1.35rem;
-          font-size: 0.875rem;
-          font-weight: 600;
-          color: var(--charcoal-700);
+          padding: 0.65rem 1.25rem;
+          font-size: 0.88rem;
+          font-weight: 500;
+          color: var(--charcoal-800);
+          text-decoration: none;
           transition: background var(--transition-fast);
         }
         .dropdown-item:hover {
@@ -494,13 +578,25 @@ export default function Navbar() {
           display: inline-flex;
           align-items: center;
           gap: 0.4rem;
-          padding: 0.35rem 0.8rem;
-          background: #EEF2FF;
-          color: #4F46E5;
-          border-radius: var(--radius-pill);
+          background: #0F172A;
+          color: #F8FAFC;
           font-size: 0.78rem;
           font-weight: 700;
+          letter-spacing: 0.04em;
           text-transform: uppercase;
+          padding: 0.35rem 0.75rem;
+          border-radius: var(--radius-pill);
+          text-decoration: none;
+          transition: all var(--transition-fast);
+        }
+        .admin-pill-link:hover {
+          background: #1E293B;
+          transform: translateY(-1px);
+        }
+        .user-profile-menu {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
         }
         .user-greeting {
           font-size: 0.875rem;
@@ -514,18 +610,25 @@ export default function Navbar() {
         .logout-icon-btn {
           background: none;
           border: none;
-          color: var(--text-muted);
+          padding: 0.35rem;
           cursor: pointer;
-          padding: 0.25rem;
-          margin-left: 0.35rem;
+          color: var(--charcoal-600);
+          border-radius: var(--radius-sm);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all var(--transition-fast);
         }
         .logout-icon-btn:hover {
-          color: var(--accent-rose);
+          color: #DC2626;
+          background: rgba(220, 38, 38, 0.08);
         }
         .login-link {
-          font-size: 0.9rem;
+          font-size: 0.92rem;
           font-weight: 600;
           color: var(--charcoal-800);
+          text-decoration: none;
+          transition: color var(--transition-fast);
         }
         .login-link:hover {
           color: var(--primary-saffron, #F59E0B);
@@ -542,6 +645,7 @@ export default function Navbar() {
           border-radius: var(--radius-pill);
           box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
           transition: all var(--transition-fast);
+          text-decoration: none;
         }
         .btn-nav-donate:hover {
           background: var(--primary-saffron-hover, #D97706);
@@ -552,10 +656,12 @@ export default function Navbar() {
         .mobile-toggle-btn {
           display: flex;
           align-items: center;
+          justify-content: center;
           background: none;
           border: none;
           color: var(--charcoal-900);
           cursor: pointer;
+          padding: 0.35rem;
         }
         @media (min-width: 1024px) {
           .mobile-toggle-btn {
@@ -563,12 +669,17 @@ export default function Navbar() {
           }
         }
         .mobile-drawer {
+          position: fixed;
+          top: 78px;
+          left: 0;
+          right: 0;
           background: #FFFFFF;
           border-top: 1px solid var(--border-subtle);
           padding: 1.5rem;
           box-shadow: var(--shadow-xl);
-          max-height: calc(100vh - 76px);
+          max-height: calc(100vh - 78px);
           overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
         }
         .mobile-links {
           display: flex;
@@ -579,24 +690,21 @@ export default function Navbar() {
           font-size: 1.05rem;
           font-weight: 600;
           color: var(--charcoal-900);
-          padding: 0.5rem 0;
-          border-bottom: 1px solid var(--cream-200);
+          text-decoration: none;
+          padding: 0.4rem 0;
+          border-bottom: 1px solid var(--surface-cream);
         }
         .mobile-auth-section {
-          margin-top: 1.5rem;
+          margin-top: 1.25rem;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          gap: 0.85rem;
         }
         .mobile-btn {
           width: 100%;
-        }
-        .mobile-btn-donate {
-          display: flex;
           justify-content: center;
           padding: 0.85rem;
         }
-
         @media (max-width: 640px) {
           .nav-inner {
             height: 72px;
@@ -632,7 +740,6 @@ export default function Navbar() {
             padding: 0.4rem;
             color: var(--charcoal-900);
           }
-        }
         }
       `}</style>
     </header>
