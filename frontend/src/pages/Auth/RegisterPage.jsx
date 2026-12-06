@@ -10,9 +10,15 @@ import {
     ArrowRight,
     CheckCircle2,
     Circle,
+    Eye,
+    EyeOff,
+    HeartHandshake,
+    TrendingUp,
+    Check,
 } from 'lucide-react';
 
 import api from '../../services/api';
+import './RegisterPage.css';
 
 export default function RegisterPage() {
     const navigate = useNavigate();
@@ -27,12 +33,25 @@ export default function RegisterPage() {
 
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const handleChange = (e) => {
-        setForm({
-            ...form,
-            [e.target.name]: e.target.value,
-        });
+        const { name, value } = e.target;
+
+        if (name === 'phone') {
+            const stripped = value.replace(/^\+91[\s-]*/, '');
+            setForm((prev) => ({
+                ...prev,
+                phone: stripped,
+            }));
+            return;
+        }
+
+        setForm((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
     };
 
     // Live password requirement checks
@@ -96,7 +115,7 @@ export default function RegisterPage() {
             return;
         }
 
-        if (/[^\d\s\-\(\)\+]/.test(phoneTrimmed)) {
+        if (/[^\d\s()+ -]/.test(phoneTrimmed)) {
             setError('Please enter a valid phone number containing digits only.');
             return;
         }
@@ -210,422 +229,289 @@ export default function RegisterPage() {
         }
     };
 
+    const passwordsMatch =
+        form.password && form.confirmPassword && form.password === form.confirmPassword;
+    const passwordsMismatch =
+        form.password && form.confirmPassword && form.password !== form.confirmPassword;
+
     return (
-        <div className="register-page-root">
+        <div className="ri-reg-wrapper">
+            <div className="ri-reg-ambient-orb ri-reg-ambient-orb-1" aria-hidden="true" />
+            <div className="ri-reg-ambient-orb ri-reg-ambient-orb-2" aria-hidden="true" />
 
-            <div className="register-card-box">
+            <div className="ri-reg-container">
+                {/* LEFT PANEL: Community Impact Showcase */}
+                <div className="ri-reg-showcase">
+                    <div className="ri-reg-showcase-bg" aria-hidden="true" />
+                    <div className="ri-reg-showcase-gradient" aria-hidden="true" />
 
-                {/* Header */}
-                <div className="register-header">
+                    <div className="ri-reg-showcase-content">
+                        <div>
+                            <div className="ri-reg-badge">
+                                <span className="ri-reg-badge-dot" />
+                                <span>Join the Changemaker Network</span>
+                            </div>
 
-                    <div className="register-logo-wrap">
-                        <ShieldCheck
-                            size={28}
-                            color="var(--primary-saffron, #F97316)"
-                        />
-                    </div>
-
-                    <h1 className="register-title">
-                        Create Your Account
-                    </h1>
-
-                    <p className="register-sub">
-                        Join Responsible Individuals and get involved
-                        in meaningful community initiatives.
-                    </p>
-
-                </div>
-
-
-                {/* Error */}
-                {error && (
-                    <div className="register-error-alert">
-                        <AlertCircle size={16} />
-                        <span>{error}</span>
-                    </div>
-                )}
-
-
-                {/* Registration Form */}
-                <form onSubmit={handleRegister}>
-
-                    {/* Full Name */}
-                    <div className="form-group">
-
-                        <label className="form-label">
-                            Full Name
-                        </label>
-
-                        <div className="input-icon-wrap">
-
-                            <User
-                                size={16}
-                                className="input-icon"
-                            />
-
-                            <input
-                                type="text"
-                                name="name"
-                                required
-                                className="form-control"
-                                placeholder="Your full name"
-                                value={form.name}
-                                onChange={handleChange}
-                                disabled={loading}
-                            />
-
-                        </div>
-
-                    </div>
-
-
-                    {/* Email */}
-                    <div className="form-group">
-
-                        <label className="form-label">
-                            Email Address
-                        </label>
-
-                        <div className="input-icon-wrap">
-
-                            <Mail
-                                size={16}
-                                className="input-icon"
-                            />
-
-                            <input
-                                type="email"
-                                name="email"
-                                required
-                                className="form-control"
-                                placeholder="name@example.com"
-                                value={form.email}
-                                onChange={handleChange}
-                                disabled={loading}
-                            />
-
-                        </div>
-
-                    </div>
-
-
-                    {/* Phone Number */}
-                    <div className="form-group">
-
-                        <label className="form-label">
-                            Phone Number
-                        </label>
-
-                        <div className="input-icon-wrap">
-
-                            <Phone
-                                size={16}
-                                className="input-icon"
-                            />
-
-                            <input
-                                type="tel"
-                                name="phone"
-                                required
-                                className="form-control"
-                                placeholder="+91 98765 43210"
-                                value={form.phone}
-                                onChange={handleChange}
-                                disabled={loading}
-                            />
-
-                        </div>
-
-                        <p className="field-hint">
-                            You will receive a verification code.
-                        </p>
-
-                    </div>
-
-
-                    {/* Password */}
-                    <div className="form-group">
-
-                        <label className="form-label">
-                            Password
-                        </label>
-
-                        <div className="input-icon-wrap">
-
-                            <Lock
-                                size={16}
-                                className="input-icon"
-                            />
-
-                            <input
-                                type="password"
-                                name="password"
-                                required
-                                minLength={12}
-                                className="form-control"
-                                placeholder="Create a strong password"
-                                value={form.password}
-                                onChange={handleChange}
-                                disabled={loading}
-                            />
-
-                        </div>
-
-                        {/* Password Requirements */}
-                        <div className="password-requirements">
-                            <h4>Password Requirements</h4>
-                            <div className="password-requirements-grid">
-                                {passwordRequirements.map((requirement) => (
-                                    <div
-                                        key={requirement.label}
-                                        className={`password-requirement ${requirement.met ? 'met' : ''
-                                            }`}
-                                    >
-                                        {requirement.met ? (
-                                            <CheckCircle2 size={16} />
-                                        ) : (
-                                            <Circle size={16} />
-                                        )}
-                                        <span>{requirement.label}</span>
-                                    </div>
-                                ))}
+                            <div className="ri-reg-hero">
+                                <h2 className="ri-reg-showcase-heading">
+                                    Turn Compassion Into <br />
+                                    <span>Lasting Community Action.</span>
+                                </h2>
+                                <p className="ri-reg-showcase-sub">
+                                    Create your Responsible Individuals account to join local volunteer drives, support verified initiatives, and track measurable grassroots impact.
+                                </p>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Confirm Password */}
-                    <div className="form-group">
-                        <label className="form-label">
-                            Confirm Password
-                        </label>
+                        <div className="ri-reg-highlights">
+                            <div className="ri-reg-highlight-item">
+                                <div className="ri-reg-highlight-icon">
+                                    <HeartHandshake size={18} />
+                                </div>
+                                <div className="ri-reg-highlight-text">
+                                    <h3>Volunteer Drives & Events</h3>
+                                    <p>Register for weekend community drives and log verified volunteer hours.</p>
+                                </div>
+                            </div>
 
-                        <div className="input-icon-wrap">
-                            <Lock
-                                size={16}
-                                className="input-icon"
-                            />
+                            <div className="ri-reg-highlight-item">
+                                <div className="ri-reg-highlight-icon">
+                                    <TrendingUp size={18} />
+                                </div>
+                                <div className="ri-reg-highlight-text">
+                                    <h3>Transparent Impact Tracking</h3>
+                                    <p>Follow project KPIs, 80G tax receipts, and field updates in real time.</p>
+                                </div>
+                            </div>
 
-                            <input
-                                type="password"
-                                name="confirmPassword"
-                                required
-                                className="form-control"
-                                placeholder="Re-enter your password"
-                                value={form.confirmPassword}
-                                onChange={handleChange}
-                                disabled={loading}
-                            />
+                            <div className="ri-reg-highlight-item">
+                                <div className="ri-reg-highlight-icon">
+                                    <ShieldCheck size={18} />
+                                </div>
+                                <div className="ri-reg-highlight-text">
+                                    <h3>OTP-Verified Account Security</h3>
+                                    <p>Every account is protected with verified email and multi-factor checks.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="ri-reg-showcase-footer">
+                            <ShieldCheck size={18} />
+                            <span>Verified Non-Profit Community • End-to-End Encrypted • Free to Join</span>
                         </div>
                     </div>
-
-
-                    {/* Register Button */}
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="btn btn-primary register-btn"
-                    >
-                        {loading
-                            ? 'Creating Account...'
-                            : 'Create Account'}
-
-                        {!loading && (
-                            <ArrowRight size={17} />
-                        )}
-
-                    </button>
-
-                </form>
-
-
-                {/* Login Link */}
-                <div className="login-link-box">
-
-                    <span>
-                        Already have an account?
-                    </span>
-
-                    <Link
-                        to="/login"
-                        className="login-link"
-                    >
-                        Sign In
-                    </Link>
-
                 </div>
 
+                {/* RIGHT PANEL: Registration Form */}
+                <div className="ri-reg-form-panel">
+                    <div className="ri-reg-header">
+                        <div className="ri-reg-brand-row">
+                            <div className="ri-reg-logo-box">
+                                <ShieldCheck size={25} strokeWidth={2.2} />
+                            </div>
+                            <span className="ri-reg-tag">New Member Registration</span>
+                        </div>
+
+                        <h1 className="ri-reg-title">Create Your Account</h1>
+                        <p className="ri-reg-sub">
+                            Join Responsible Individuals and get involved in meaningful community initiatives.
+                        </p>
+                    </div>
+
+                    {error && (
+                        <div className="ri-reg-error-alert" role="alert">
+                            <AlertCircle size={17} />
+                            <span>{error}</span>
+                        </div>
+                    )}
+
+                    <form onSubmit={handleRegister}>
+                        {/* Full Name & Email Row */}
+                        <div className="ri-reg-form-row-2">
+                            <div className="form-group">
+                                <label className="form-label" htmlFor="register_name">
+                                    Full Name
+                                </label>
+                                <div className="input-icon-wrap">
+                                    <User size={16} className="input-icon" />
+                                    <input
+                                        type="text"
+                                        id="register_name"
+                                        name="name"
+                                        required
+                                        className="form-control"
+                                        placeholder="Your full name"
+                                        value={form.name}
+                                        onChange={handleChange}
+                                        disabled={loading}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="form-group">
+                                <label className="form-label" htmlFor="register_email">
+                                    Email Address
+                                </label>
+                                <div className="input-icon-wrap">
+                                    <Mail size={16} className="input-icon" />
+                                    <input
+                                        type="email"
+                                        id="register_email"
+                                        name="email"
+                                        required
+                                        className="form-control"
+                                        placeholder="name@example.com"
+                                        value={form.email}
+                                        onChange={handleChange}
+                                        disabled={loading}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Phone Number with Built-in +91 */}
+                        <div className="form-group">
+                            <label className="form-label" htmlFor="register_phone">
+                                Phone Number
+                            </label>
+
+                            <div className="input-icon-wrap">
+                                <Phone size={16} className="input-icon" />
+                                <span className="ri-reg-phone-prefix" aria-hidden="true">
+                                    +91
+                                </span>
+                                <input
+                                    type="tel"
+                                    id="register_phone"
+                                    name="phone"
+                                    inputMode="numeric"
+                                    required
+                                    className="form-control phone-input"
+                                    placeholder="98765 43210"
+                                    value={form.phone}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                />
+                            </div>
+
+                            <p className="ri-reg-field-hint">
+                                Enter your 10-digit mobile number. You will receive a verification code.
+                            </p>
+                        </div>
+
+                        {/* Password */}
+                        <div className="form-group">
+                            <label className="form-label" htmlFor="register_password">
+                                Password
+                            </label>
+
+                            <div className="input-icon-wrap with-trailing-icon">
+                                <Lock size={16} className="input-icon" />
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    id="register_password"
+                                    name="password"
+                                    required
+                                    minLength={12}
+                                    className="form-control"
+                                    placeholder="Create a strong password"
+                                    value={form.password}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((prev) => !prev)}
+                                    className="ri-reg-password-toggle"
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    title={showPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                </button>
+                            </div>
+
+                            <div className="ri-reg-password-requirements">
+                                <h4>Password Requirements</h4>
+                                <div className="ri-reg-requirements-grid">
+                                    {passwordRequirements.map((requirement) => (
+                                        <div
+                                            key={requirement.label}
+                                            className={`ri-reg-requirement ${requirement.met ? 'met' : ''}`}
+                                        >
+                                            {requirement.met ? (
+                                                <CheckCircle2 size={15} />
+                                            ) : (
+                                                <Circle size={15} />
+                                            )}
+                                            <span>{requirement.label}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Confirm Password */}
+                        <div className="form-group">
+                            <div className="ri-reg-label-row">
+                                <label className="form-label" htmlFor="register_confirm_password">
+                                    Confirm Password
+                                </label>
+                                {passwordsMatch && (
+                                    <span className="ri-reg-match-pill match">
+                                        <Check size={12} /> Passwords match
+                                    </span>
+                                )}
+                                {passwordsMismatch && (
+                                    <span className="ri-reg-match-pill mismatch">
+                                        Passwords do not match
+                                    </span>
+                                )}
+                            </div>
+
+                            <div className="input-icon-wrap with-trailing-icon">
+                                <Lock size={16} className="input-icon" />
+                                <input
+                                    type={showConfirmPassword ? 'text' : 'password'}
+                                    id="register_confirm_password"
+                                    name="confirmPassword"
+                                    required
+                                    className="form-control"
+                                    placeholder="Re-enter your password"
+                                    value={form.confirmPassword}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                                    className="ri-reg-password-toggle"
+                                    aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                                    title={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                                >
+                                    {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Submit Button */}
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="ri-reg-submit-btn"
+                        >
+                            <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+                            {!loading && <ArrowRight size={17} />}
+                        </button>
+                    </form>
+
+                    <div className="ri-reg-footer">
+                        <span>Already have an account?</span>
+                        <Link to="/login" className="ri-reg-login-link">
+                            Sign In
+                        </Link>
+                    </div>
+                </div>
             </div>
-
-
-            <style>{`
-
-        .register-page-root {
-          min-height: calc(100vh - 76px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 3rem 1.5rem;
-          background: #F8FAFC;
-        }
-
-        .register-card-box {
-          width: 100%;
-          max-width: 480px;
-          background: #FFFFFF;
-          border: 1px solid var(--border-subtle);
-          border-radius: var(--radius-xl);
-          padding: 2.75rem 2.25rem;
-          box-shadow: var(--shadow-md);
-        }
-
-        .register-header {
-          text-align: center;
-          margin-bottom: 2rem;
-        }
-
-        .register-logo-wrap {
-          width: 52px;
-          height: 52px;
-          border-radius: var(--radius-md);
-          background: #FFF7ED;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin: 0 auto 1.25rem auto;
-        }
-
-        .register-title {
-          font-size: 1.6rem;
-          font-weight: 800;
-          color: var(--slate-900);
-          margin-bottom: 0.5rem;
-        }
-
-        .register-sub {
-          font-size: 0.875rem;
-          color: var(--text-muted);
-          line-height: 1.5;
-        }
-
-        .register-error-alert {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          background: #FEF2F2;
-          color: #DC2626;
-          padding: 0.75rem 1rem;
-          border-radius: var(--radius-md);
-          font-size: 0.85rem;
-          margin-bottom: 1.5rem;
-          border: 1px solid #FCA5A5;
-        }
-
-        .input-icon-wrap {
-          position: relative;
-        }
-
-        .input-icon {
-          position: absolute;
-          left: 1rem;
-          top: 50%;
-          transform: translateY(-50%);
-          color: var(--slate-400);
-        }
-
-        .input-icon-wrap .form-control {
-          padding-left: 2.5rem;
-        }
-
-        .field-hint {
-          font-size: 0.75rem;
-          color: var(--slate-500);
-          margin-top: 0.35rem;
-        }
-
-        .password-requirements {
-          margin-top: 1rem;
-          padding: 1rem;
-          background: #F8FAFC;
-          border: 1px solid #E2E8F0;
-          border-radius: var(--radius-md);
-        }
-
-        .password-requirements h4 {
-          margin: 0 0 0.85rem;
-          color: var(--slate-700);
-          font-size: 0.9rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
-        }
-
-        .password-requirements-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.8rem 1rem;
-        }
-
-        .password-requirement {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          color: var(--slate-500);
-          font-size: 0.8rem;
-          line-height: 1.35;
-        }
-
-        .password-requirement svg {
-          flex-shrink: 0;
-          color: #94A3B8;
-        }
-
-        .password-requirement.met {
-          color: #047857;
-        }
-
-        .password-requirement.met svg {
-          color: #059669;
-        }
-
-        @media (max-width: 480px) {
-          .password-requirements-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .register-btn {
-          width: 100%;
-          margin-top: 0.75rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.5rem;
-        }
-
-        .login-link-box {
-          margin-top: 2rem;
-          padding-top: 1.25rem;
-          border-top: 1px dashed var(--border-subtle);
-          display: flex;
-          justify-content: center;
-          gap: 0.4rem;
-          font-size: 0.875rem;
-          color: var(--slate-500);
-        }
-
-        .login-link {
-          color: var(--primary-saffron, #F97316);
-          font-weight: 700;
-          text-decoration: none;
-        }
-
-        .login-link:hover {
-          color: #EA580C;
-          text-decoration: underline;
-        }
-
-      `}</style>
-
         </div>
     );
 }
