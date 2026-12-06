@@ -20,7 +20,7 @@ const renderWhitespace = (value, key) =>
 
     return (
       <span className="fold-text-whitespace" key={`${key}-space-${index}`}>
-        {part.replace(/ /g, '\u00A0')}
+        {part}
       </span>
     );
   });

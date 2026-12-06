@@ -13,7 +13,7 @@ import desiltingImg from '../../assets/varthur-volunteers-desilting.jpg';
 import washImg1 from '../../assets/hosa-byrohalli-wash-1.jpg';
 import inaugurationImg1 from '../../assets/ri-inauguration-beautification-1.jpg';
 
-export default function ProjectShowcase({ projects = [] }) {
+export default function ProjectShowcase({ projects = [], hideViewAll = false }) {
   // Responsive cardWidth for different screen sizes (enlarged: 440px desktop)
   const [cardWidth, setCardWidth] = useState(440);
 
@@ -145,10 +145,12 @@ export default function ProjectShowcase({ projects = [] }) {
               Structured grassroots interventions delivering measurable environmental restoration and rural school support. Drag or rotate through our live active project showcase below.
             </p>
           </div>
-          <Link to="/projects" className="btn-view-all">
-            <span>View All Projects</span>
-            <ArrowRight size={16} />
-          </Link>
+          {!hideViewAll && (
+            <Link to="/projects" className="btn-view-all">
+              <span>View All Projects</span>
+              <ArrowRight size={16} />
+            </Link>
+          )}
         </div>
 
         {/* 3D CIRCULAR CAROUSEL (Hero-level, enlarged, 3D cylindrical presentation) */}

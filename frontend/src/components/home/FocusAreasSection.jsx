@@ -86,15 +86,15 @@ export default function FocusAreasSection() {
   const focusAreas = [
     {
       id: 'education',
-      title: 'Education, Youth Empowerment & Skill Development',
+      title: 'Education & Youth Empowerment',
       shortTitle: 'Education & Youth',
       icon: GraduationCap,
-      color: '#2563EB',
-      bgLight: 'rgba(239, 246, 255, 0.65)',
-      borderColor: 'rgba(37, 99, 235, 0.28)',
-      introduction: 'We believe in nurturing potential through inclusive and innovative learning experiences.',
+      color: '#1D4ED8',
+      bgLight: '#EFF6FF',
+      borderColor: 'rgba(29, 78, 216, 0.28)',
+      introduction:
+        'Closing learning gaps through experiential education, modern classroom upgrades, and comprehensive digital literacy tailored to Government school and College students.',
       initiatives: [
-        'Closing learning gaps via experiential and digital education tailored to diverse needs.',
         'Creating safe, inclusive learning spaces that spark creativity, curiosity, and collaboration.',
         'Empowering educators through robust teacher training and capacity-building programs to elevate classroom impact.',
         'Equipping youth for the future with vocational training, career guidance, and digital literacy initiatives.',
@@ -106,32 +106,34 @@ export default function FocusAreasSection() {
       title: 'Environment & Sustainability',
       shortTitle: 'Environment & Climate',
       icon: TreePine,
-      color: '#059669',
-      bgLight: 'rgba(236, 253, 245, 0.65)',
-      borderColor: 'rgba(5, 150, 105, 0.28)',
-      introduction: 'We champion community-led environmental stewardship to build a greener tomorrow.',
+      color: '#0F766E',
+      bgLight: '#F0FDFA',
+      borderColor: 'rgba(15, 118, 110, 0.28)',
+      introduction:
+        'Mobilizing citizen stewardship for lake rejuvenation, sustainable water management, native biodiversity planting, and clean green community drives.',
       initiatives: [
         'Sustainable water management through rainwater harvesting and conservation practices.',
-        'Eco-restoration efforts including native tree plantations, waste reduction, pollution control, and clean-campus campaigns.',
-        'Reviving local ecosystems by desilting and restoring water bodies through community participation.',
+        'Eco-restoration efforts including native biodiversity planting, waste reduction, pollution control, and clean-campus campaigns.',
+        'Reviving local ecosystems through lake rejuvenation and desilting water bodies with community participation.',
         'Environmental education via workshops that foster awareness and sustainable habits among youth and local communities.',
       ],
       link: '/projects?focus_area=environment',
     },
     {
       id: 'health',
-      title: 'Health & Well-being',
+      title: 'Health & Community Well-being',
       shortTitle: 'Health & Well-being',
       icon: HeartPulse,
-      color: '#E11D48',
-      bgLight: 'rgba(255, 241, 242, 0.65)',
-      borderColor: 'rgba(225, 29, 72, 0.28)',
-      introduction: 'We promote holistic health and hygiene for thriving communities.',
+      color: '#B45309',
+      bgLight: '#FFF7ED',
+      borderColor: 'rgba(180, 83, 9, 0.28)',
+      introduction:
+        'Promoting holistic hygiene, menstrual health education, preventative medical camps, and guaranteed access to safe drinking water.',
       initiatives: [
         'Awareness campaigns on menstrual hygiene, nutrition, and mental wellness.',
         'Improved sanitation infrastructure with clean toilets and hygiene units.',
         'Access to safe drinking water as a fundamental right.',
-        'Community health drives including blood donation camps and preventive care outreach.',
+        'Preventative medical camps, blood donation drives, and community preventive care outreach.',
       ],
       link: '/projects?focus_area=health',
     },
@@ -315,6 +317,15 @@ export default function FocusAreasSection() {
               );
             })}
           </div>
+        </div>
+
+        {/* Bottom Supporting CTA (preserved from merged What We Do section) */}
+        <div className="focus-areas-bottom-cta">
+          <Link to="/projects" className="focus-areas-all-btn">
+            <Sparkles size={16} aria-hidden="true" />
+            <span>See our community development programs in action</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
@@ -527,22 +538,20 @@ export default function FocusAreasSection() {
         }
 
         .focus-area-card {
-          background: rgba(253, 251, 247, 0.78);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(226, 232, 240, 0.75);
+          background: rgba(255, 255, 255, 0.94);
+          border: 1px solid rgba(226, 232, 240, 0.9);
           border-left: 4px solid var(--area-color);
           border-radius: 18px;
           padding: 1.35rem 1.6rem;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
-          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+          box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .focus-area-card:hover {
           transform: translateY(-2px);
-          box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+          box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
           border-color: var(--area-border);
         }
 
@@ -569,7 +578,7 @@ export default function FocusAreasSection() {
           font-family: var(--font-heading);
           font-size: 0.74rem;
           font-weight: 800;
-          color: var(--slate-400, #94A3B8);
+          color: #475569;
           letter-spacing: 0.08em;
           text-transform: uppercase;
         }
@@ -585,8 +594,8 @@ export default function FocusAreasSection() {
         }
 
         .focus-area-intro-box {
-          background: rgba(253, 251, 247, 0.6);
-          border: 1px solid rgba(226, 232, 240, 0.65);
+          background: #F8FAFC;
+          border: 1px solid #E2E8F0;
           border-left: 3px solid var(--area-color);
           border-radius: 8px;
           padding: 0.55rem 0.85rem;
@@ -611,7 +620,7 @@ export default function FocusAreasSection() {
           font-weight: 800;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: var(--slate-400, #94A3B8);
+          color: #475569;
           margin-bottom: 0.45rem;
         }
 
@@ -660,6 +669,35 @@ export default function FocusAreasSection() {
 
         .focus-area-link:hover {
           gap: 0.55rem;
+        }
+
+        .focus-areas-bottom-cta {
+          display: flex;
+          justify-content: center;
+          margin-top: 2.5rem;
+        }
+
+        .focus-areas-all-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.65rem;
+          font-weight: 700;
+          font-size: 1rem;
+          color: #92400E;
+          padding: 0.78rem 1.75rem;
+          background: #FFF7ED;
+          border: 1px solid rgba(180, 83, 9, 0.28);
+          border-radius: var(--radius-pill, 9999px);
+          text-decoration: none;
+          transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .focus-areas-all-btn:hover {
+          color: #FFFFFF;
+          background: #B45309;
+          border-color: #B45309;
+          box-shadow: 0 8px 22px rgba(180, 83, 9, 0.3);
+          transform: translateY(-2px);
         }
 
         @media (max-width: 768px) {

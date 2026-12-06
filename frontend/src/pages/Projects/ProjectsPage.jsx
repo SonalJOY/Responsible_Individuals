@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import ProjectCard, { getProjectCoverImage } from '../../components/common/ProjectCard';
+import ProjectShowcase from '../../components/home/ProjectShowcase';
 import { projectService, impactService } from '../../services/api';
 import { 
   Search, Layers, Sparkles, Play, Pause, Volume2, VolumeX,
@@ -801,6 +802,16 @@ export default function ProjectsPage() {
           )}
         </div>
       </section>
+
+      {/* =========================================================================
+          3B. ACTIVE PROJECTS ON THE GROUND (Interactive 3D Showcase relocated from Homepage)
+      ========================================================================== */}
+      <div style={{ background: '#FDFBF7', borderTop: '1px solid #EFECE4', borderBottom: '1px solid #EFECE4' }}>
+        <ProjectShowcase
+          projects={projects.filter((p) => p.featured)}
+          hideViewAll
+        />
+      </div>
 
       {/* =========================================================================
           4. BEFORE & AFTER GROUND TRANSFORMATIONS SHOWCASE

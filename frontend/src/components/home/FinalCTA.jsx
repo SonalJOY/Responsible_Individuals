@@ -99,14 +99,14 @@ export default function FinalCTA() {
       <style>{`
         .final-cta-root {
           background-color: transparent;
-          padding: 7rem 0 6.5rem 0;
+          padding: 5.5rem 0 5.5rem 0;
           position: relative;
           overflow: hidden;
           width: 100%;
         }
         @media (max-width: 768px) {
-          .final-cta-root { padding: 5rem 0; }
-          .final-cta-heading { font-size: 2.1rem !important; }
+          .final-cta-root { padding: 4rem 0; }
+          .final-cta-heading { font-size: 2rem !important; }
           .final-cta-lead { font-size: 1rem; margin-bottom: 2rem; }
           .final-cta-buttons { flex-direction: column; align-items: stretch; gap: 0.85rem; max-width: 340px; margin-left: auto; margin-right: auto; }
           .btn-cta-primary, .btn-cta-secondary { justify-content: center; width: 100%; font-size: 1rem; }
@@ -116,19 +116,19 @@ export default function FinalCTA() {
           .final-cta-heading { font-size: 1.75rem !important; }
         }
         .text-saffron {
-          color: var(--primary-saffron, #F59E0B);
+          color: #B45309;
         }
         .text-light-blue {
-          color: var(--secondary-light-blue, #0284C7);
+          color: #0369A1;
         }
         .text-emerald {
-          color: #059669;
+          color: #0F766E;
         }
         .text-blue {
-          color: #2563EB;
+          color: #1D4ED8;
         }
         .text-teal {
-          color: #0D9488;
+          color: #0F766E;
         }
 
         .final-cta-container {
@@ -209,22 +209,22 @@ export default function FinalCTA() {
           display: inline-flex;
           align-items: center;
           gap: 0.75rem;
-          background: var(--primary-saffron, #F59E0B);
+          background: #B45309;
           color: #FFFFFF;
           font-weight: 800;
-          font-size: 1.1rem;
-          padding: 1rem 2rem;
+          font-size: 1.05rem;
+          padding: 0.95rem 2rem;
           border-radius: var(--radius-pill, 9999px);
-          box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+          box-shadow: 0 8px 24px rgba(180, 83, 9, 0.32);
           transition: all 0.25s ease;
           text-decoration: none;
         }
 
         .btn-cta-primary:hover {
-          background: var(--primary-saffron-hover, #D97706);
+          background: #92400E;
           color: #FFFFFF;
           transform: translateY(-2px);
-          box-shadow: 0 12px 30px rgba(217, 119, 6, 0.5);
+          box-shadow: 0 12px 30px rgba(146, 64, 14, 0.42);
         }
 
         .cta-arrow-dot {

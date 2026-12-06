@@ -11,7 +11,7 @@ export const pillars = [
     shortName: 'Environment & Water',
     tag: 'ECOLOGICAL RESTORATION',
     icon: TreePine,
-    color: '#10B981',
+    color: '#0F766E',
     description: 'Protecting lakes, desilting stormwater inflow feeder channels, and creating urban Miyawaki micro-forests for climate-resilient cities.',
     sdg: 'SDG 6: Clean Water • SDG 13: Climate Action',
     slug: 'environment',
@@ -22,7 +22,7 @@ export const pillars = [
     shortName: 'Education & STEM',
     tag: 'FUTURE READINESS',
     icon: GraduationCap,
-    color: '#3B82F6',
+    color: '#1D4ED8',
     description: 'Equipping underserved government schools with solar-powered smart STEM labs, tablet libraries, and weekly volunteer coding mentors.',
     sdg: 'SDG 4: Quality Education • SDG 10: Reduced Inequalities',
     slug: 'education',
@@ -33,7 +33,7 @@ export const pillars = [
     shortName: 'Waste & Sanitation',
     tag: 'CIRCULAR COMMUNITIES',
     icon: Users,
-    color: '#F59E0B',
+    color: '#B45309',
     description: 'Fostering decentralized neighborhood waste segregation, community aerobic composting hubs, and dignified safety gear for sanitation stewards.',
     sdg: 'SDG 11: Sustainable Cities • SDG 12: Responsible Consumption',
     slug: 'community',
@@ -44,7 +44,7 @@ export const pillars = [
     shortName: 'Civic Leadership',
     tag: 'GRASSROOTS GOVERNANCE',
     icon: ShieldCheck,
-    color: '#0D9488',
+    color: '#4338CA',
     description: 'Empowering citizen collectives and youth ambassadors to bridge the gap between neighborhoods, ward committees, and local governance.',
     sdg: 'SDG 16: Peace & Justice • SDG 17: Partnerships',
     slug: 'civic',
@@ -190,7 +190,7 @@ export default function OrbitCards({
         <div className="orbit-mobile-grid-wrap">
           <div className="orbit-mobile-brand-pill">
             <img src={riLogo} alt="Responsible Individuals Emblem" className="orbit-mobile-brand-logo" />
-            <span>RESPONSIBLE INDIVIDUALS • CITIZEN STEWARDSHIP</span>
+            <span>RESPONSIBLE INDIVIDUALS • Touching Lives!</span>
           </div>
           <div className="orbit-mobile-grid" aria-label="Our Core Framework Pillars">
             {pillars.map((pillar) => {
@@ -309,7 +309,7 @@ export default function OrbitCards({
                 </div>
                 <span className="center-logo-title">RESPONSIBLE</span>
                 <span className="center-logo-sub">INDIVIDUALS</span>
-                <span className="center-logo-caption">CITIZEN STEWARDSHIP</span>
+                <span className="center-logo-caption">Touching Lives!</span>
               </div>
             </div>
           </div>
@@ -455,13 +455,11 @@ export default function OrbitCards({
           pointer-events: none;
         }
         .center-hub-card {
-          background: rgba(255, 255, 255, 0.92);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          border: 2px solid rgba(245, 158, 11, 0.35);
+          background: rgba(255, 255, 255, 0.96);
+          border: 2px solid rgba(180, 83, 9, 0.35);
           border-radius: var(--radius-pill);
-          width: 150px;
-          height: 150px;
+          width: 164px;
+          height: 164px;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -469,37 +467,33 @@ export default function OrbitCards({
           box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
         }
         .center-logo-img-wrapper {
-          width: 48px;
-          height: 48px;
+          width: 54px;
+          height: 54px;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 0.25rem;
+          margin-bottom: 0.28rem;
         }
         .wheel-center-ri-logo {
           width: 100%;
           height: 100%;
           object-fit: contain;
         }
-        .center-logo-title {
-          font-family: var(--font-heading);
-          font-size: 0.78rem;
-          font-weight: 800;
-          color: var(--text-primary, #0F172A);
-          letter-spacing: 0.04em;
-        }
+        .center-logo-title,
         .center-logo-sub {
-          font-size: 0.6rem;
-          font-weight: 700;
-          color: var(--primary-saffron, #F97316);
-          letter-spacing: 0.1em;
+          font-family: var(--font-heading);
+          font-size: 0.76rem;
+          font-weight: 800;
+          color: #0F172A;
+          letter-spacing: 0.04em;
+          line-height: 1.15;
         }
         .center-logo-caption {
-          font-size: 0.52rem;
+          font-size: 0.62rem;
           font-weight: 700;
-          color: var(--text-secondary, #64748B);
-          letter-spacing: 0.06em;
-          margin-top: 0.15rem;
+          color: #B45309;
+          letter-spacing: 0.03em;
+          margin-top: 0.2rem;
         }
         @media (max-width: 768px) {
           .wheel-title {

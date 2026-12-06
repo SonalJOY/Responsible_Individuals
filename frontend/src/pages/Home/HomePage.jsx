@@ -1,35 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { projectService } from '../../services/api';
+import React from 'react';
 
 // Editorial Home Components
 import Hero from '../../components/home/Hero';
 import CursorNetworkField from '../../components/home/CursorNetworkField';
 import FloatingSocialIcons from '../../components/home/FloatingSocialIcons';
-import WhatWeDoSection from '../../components/home/WhatWeDoSection';
-import OurStorySection from '../../components/home/OurStorySection';
+import HelpWidget from '../../components/home/HelpWidget';
+import VisionMissionSection from '../../components/home/VisionMissionSection';
 import FocusAreasSection from '../../components/home/FocusAreasSection';
 import ImpactStats from '../../components/home/ImpactStats';
-import OrbitCards from '../../components/home/OrbitCards';
-import ProjectShowcase from '../../components/home/ProjectShowcase';
 import EventsCalendarSection from '../../components/home/EventsCalendarSection';
 import TrustedPartnersSection from '../../components/home/TrustedPartnersSection';
 import FinalCTA from '../../components/home/FinalCTA';
 
 export default function HomePage() {
-  const [featuredProjects, setFeaturedProjects] = useState([]);
-
-  useEffect(() => {
-    async function loadHomeData() {
-      try {
-        const projData = await projectService.getProjects({ featured: true });
-        setFeaturedProjects(projData || []);
-      } catch (err) {
-        console.error('Failed to load home data from API:', err);
-      }
-    }
-    loadHomeData();
-  }, []);
-
   return (
     <div className="home-editorial-page">
       {/* Shared Continuous Homepage Background Layer (Positioned beneath all homepage sections below header) */}
@@ -44,36 +27,30 @@ export default function HomePage() {
       {/* Floating Social-Media Badges on Right Viewport Edge */}
       <FloatingSocialIcons />
 
+      {/* Immediately Visible "How can we help?" Floating Help Interface */}
+      <HelpWidget />
+
       {/* Foreground Content Stack (Renders clearly above the shared continuous focusarea background) */}
       <div className="homepage-content-stack">
         {/* 1. HERO SECTION */}
         <Hero />
 
-        {/* 2. WHAT WE DO */}
-        <WhatWeDoSection />
+        {/* 2. VISION AND MISSION (Immediately after Hero) */}
+        <VisionMissionSection />
 
-        {/* 3. OUR STORY */}
-        <OurStorySection />
-
-        {/* 4. FOCUS AREAS OF OUR NGO (Integrated Mission & Vision Videos + 3 Focus Pillars) */}
+        {/* 3. FOCUS AREAS OF OUR NGO (Merged What We Do & Focus Pillars) */}
         <FocusAreasSection />
 
-        {/* 5. REAL-TIME IMPACT NUMBERS & VOLUNTEER COUNT */}
+        {/* 4. CITIZEN MOBILIZATION NETWORK & VOLUNTEER CTA */}
         <ImpactStats />
 
-        {/* 6. TURNING RESPONSIBILITY INTO ACTION (Horizontal Orbiting Cards) */}
-        <OrbitCards />
-
-        {/* 7. PROJECTS ON THE GROUND (3D Cylindrical Carousel) */}
-        <ProjectShowcase projects={featuredProjects} />
-
-        {/* 8. UPCOMING EVENTS: MONTHLY CALENDAR & IMAGE CAROUSEL */}
+        {/* 5. UPCOMING EVENTS: MONTH-BASED CALENDAR */}
         <EventsCalendarSection />
 
-        {/* 9. TRUSTED BY CSR PARTNERS & CITIZEN COLLECTIVES */}
+        {/* 6. TRUSTED BY CSR PARTNERS & CITIZEN COLLECTIVES */}
         <TrustedPartnersSection />
 
-        {/* 10. FINAL CALL TO ACTION */}
+        {/* 7. FINAL CALL TO ACTION */}
         <FinalCTA />
       </div>
 

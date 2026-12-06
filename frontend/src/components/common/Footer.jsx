@@ -39,8 +39,11 @@ export default function Footer() {
                 <img src={riLogo} alt="Responsible Individuals" className="footer-ri-logo" />
               </div>
               <div className="footer-logo-text">
-                <span className="footer-title">RESPONSIBLE</span>
-                <span className="footer-subtitle">INDIVIDUALS</span>
+                <span className="footer-brand-name">
+                  <span className="footer-title">RESPONSIBLE</span>{' '}
+                  <span className="footer-subtitle">INDIVIDUALS</span>
+                </span>
+                <span className="footer-tagline">Touching Lives!</span>
               </div>
             </div>
             <p className="footer-desc">
@@ -165,12 +168,13 @@ export default function Footer() {
         .footer-logo {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
+          gap: 0.85rem;
           margin-bottom: 1.25rem;
         }
         .footer-logo-icon {
-          width: 42px;
-          height: 42px;
+          width: 52px;
+          height: 52px;
+          flex-shrink: 0;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -183,44 +187,57 @@ export default function Footer() {
         .footer-logo-text {
           display: flex;
           flex-direction: column;
+          gap: 0.2rem;
         }
-        .footer-title {
+        .footer-brand-name {
+          display: inline-flex;
+          align-items: baseline;
+          flex-wrap: wrap;
+          gap: 0.3rem;
+          line-height: 1.15;
+        }
+        /* Single consistent brand color for RESPONSIBLE INDIVIDUALS on dark surface */
+        .footer-title,
+        .footer-subtitle {
           font-family: var(--font-heading);
           font-weight: 800;
-          font-size: 1.1rem;
+          font-size: 1.05rem;
           color: #FFFFFF;
           letter-spacing: 0.04em;
         }
-        .footer-subtitle {
-          font-size: 0.68rem;
+        /* Distinct complementary accessible brand color for Touching Lives! */
+        .footer-tagline {
+          font-family: var(--font-body);
+          font-size: 0.82rem;
           font-weight: 700;
-          color: var(--primary-saffron, #F59E0B);
-          letter-spacing: 0.12em;
+          color: #FBBF24;
+          letter-spacing: 0.04em;
         }
         .footer-desc {
           font-size: 0.9rem;
           line-height: 1.65;
           margin-bottom: 1.5rem;
-          color: #94A3B8;
+          color: #CBD5E1;
         }
         .tax-exemption-tag {
           display: flex;
           align-items: center;
           gap: 0.65rem;
           font-size: 0.8rem;
-          color: #CBD5E1;
-          background: rgba(255, 255, 255, 0.04);
+          color: #E2E8F0;
+          background: rgba(255, 255, 255, 0.05);
           padding: 0.55rem 0.85rem;
           border-radius: 12px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .tax-badge {
-          background: var(--primary-saffron, #F59E0B);
-          color: #FFFFFF;
-          font-size: 0.7rem;
+          background: #F59E0B;
+          color: #0F172A;
+          font-size: 0.72rem;
           font-weight: 800;
-          padding: 0.15rem 0.5rem;
+          padding: 0.18rem 0.55rem;
           border-radius: var(--radius-sm);
+          white-space: nowrap;
         }
         .footer-heading {
           color: #FFFFFF;
@@ -273,7 +290,7 @@ export default function Footer() {
           top: 4px;
           bottom: 4px;
           width: 38px;
-          background: var(--primary-saffron, #F59E0B);
+          background: #B45309;
           color: #FFFFFF;
           border: none;
           border-radius: var(--radius-pill);
@@ -284,14 +301,14 @@ export default function Footer() {
           transition: background var(--transition-fast);
         }
         .newsletter-btn:hover {
-          background: var(--primary-saffron-hover, #D97706);
+          background: #92400E;
           color: #FFFFFF;
         }
         .subscribe-success {
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          color: var(--primary-saffron, #F59E0B);
+          color: #FBBF24;
           font-size: 0.875rem;
           font-weight: 600;
           margin-bottom: 1.5rem;
@@ -306,7 +323,7 @@ export default function Footer() {
           display: flex;
           align-items: center;
           gap: 0.6rem;
-          color: #94A3B8;
+          color: #CBD5E1;
         }
         .footer-bottom {
           margin-top: 4.5rem;
@@ -317,7 +334,7 @@ export default function Footer() {
           gap: 1.25rem;
           align-items: center;
           font-size: 0.825rem;
-          color: #64748B;
+          color: #94A3B8;
         }
         @media (min-width: 768px) {
           .footer-bottom {
@@ -330,7 +347,7 @@ export default function Footer() {
           gap: 1.5rem;
         }
         .footer-bottom-links a {
-          color: #64748B;
+          color: #94A3B8;
           transition: color var(--transition-fast);
         }
         .footer-bottom-links a:hover {

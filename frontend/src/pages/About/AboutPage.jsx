@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import useCountUp from '../../hooks/useCountUp';
 import useScrollReveal from '../../hooks/useScrollReveal';
+import OurStorySection from '../../components/home/OurStorySection';
+import OrbitCards from '../../components/home/OrbitCards';
 
 // Local authentic photographs
 import areaHealthcareImg from '../../assets/area-healthcare.jpg';
@@ -886,6 +888,11 @@ export default function AboutPage() {
       </section>
 
       {/* ====================================================================
+          B2. OUR STORY — DOCUMENTARY JOURNEY (Relocated from Homepage, Deduplicated)
+          ==================================================================== */}
+      <OurStorySection />
+
+      {/* ====================================================================
           C. VISION, MISSION & VALUES — SPLIT CONTRAST COMPOSITION
           ==================================================================== */}
       <section id="vision" className="about-vmp-editorial">
@@ -1298,6 +1305,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* ====================================================================
+          E2. OUR CORE FRAMEWORK (Relocated from Homepage)
+          ==================================================================== */}
+      <div id="core-framework" style={{ background: '#FDFBF7', borderTop: '1px solid #EFECE4', borderBottom: '1px solid #EFECE4' }}>
+        <OrbitCards />
+      </div>
 
       {/* ====================================================================
           F. METHODOLOGY — INTERACTIVE PROGRESS NARRATIVE WITH CROSSFADE

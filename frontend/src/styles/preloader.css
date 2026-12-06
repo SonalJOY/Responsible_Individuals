@@ -63,8 +63,8 @@
 
 .ri-preloader-logo {
   position: relative;
-  width: 124px;
-  max-width: 32vw;
+  width: 136px;
+  max-width: 34vw;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.06));
@@ -97,26 +97,32 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.18rem;
+  gap: 0.28rem;
   margin-bottom: 1.25rem;
 }
 
-.ri-preloader-brand-title {
+.ri-preloader-brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.ri-preloader-brand-title,
+.ri-preloader-brand-subtitle {
   font-family: var(--font-heading, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--slate-900, #0F172A);
+  letter-spacing: 0.14em;
+  color: #0F172A;
   text-transform: uppercase;
 }
 
-.ri-preloader-brand-subtitle {
-  font-family: var(--font-heading, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-size: 0.72rem;
+.ri-preloader-brand-tagline {
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.3em;
-  color: var(--primary-saffron, #F59E0B);
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #B45309;
 }
 
 /* Quotes Display Area */

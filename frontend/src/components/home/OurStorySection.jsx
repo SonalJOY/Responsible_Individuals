@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookMarked, Quote, ArrowRight, Play, Pause, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { BookMarked, ArrowRight, Play, Pause, Sparkles } from 'lucide-react';
 
 export default function OurStorySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -141,24 +140,13 @@ export default function OurStorySection() {
             </div>
           </div>
 
-          {/* Side B: Narrative Flow with 3 Chapters & Closing Affirmation (Equal 50% Width) */}
+          {/* Side B: Unique Narrative Chapters (Deduplicated against Homepage Hero) */}
           <div className="our-story-content-col">
             <div className="story-chapters-list">
-              {/* Chapter 01: The Spark */}
+              {/* Chapter 01: The Movement */}
               <div className="narrative-chapter-card">
                 <div className="chapter-marker">
                   <span className="chapter-number">01</span>
-                  <span className="chapter-label">The Spark</span>
-                </div>
-                <p className="narrative-text">
-                  Responsible Individuals began with a simple belief that small, consistent actions can create a big change. A group of like-minded individuals came together, united by a shared vision of a better world—one where education opens doors, health empowers lives, the environment thrives, and communities rise together.
-                </p>
-              </div>
-
-              {/* Chapter 02: The Movement */}
-              <div className="narrative-chapter-card">
-                <div className="chapter-marker">
-                  <span className="chapter-number">02</span>
                   <span className="chapter-label">The Movement</span>
                 </div>
                 <p className="narrative-text">
@@ -166,39 +154,24 @@ export default function OurStorySection() {
                 </p>
               </div>
 
-              {/* Chapter 03: The Purpose */}
+              {/* Chapter 02: The Purpose */}
               <div className="narrative-chapter-card">
                 <div className="chapter-marker">
-                  <span className="chapter-number">03</span>
+                  <span className="chapter-number">02</span>
                   <span className="chapter-label">The Purpose</span>
                 </div>
                 <p className="narrative-text">
-                  Every project we take on is rooted in the idea that change doesn’t happen overnight—it happens when individuals come together, take responsibility, and act with purpose.
+                  Every project we take on is rooted in the idea that change doesn&rsquo;t happen overnight—it happens when individuals come together, take responsibility, and act with purpose.
                 </p>
               </div>
             </div>
 
-            {/* Closing Statement — Special Visual Emphasis Banner */}
-            <div className="our-story-closing-banner" role="complementary" aria-label="Closing Affirmation">
-              <div className="closing-quote-icon-wrap" aria-hidden="true">
-                <Quote size={24} />
-              </div>
-              <div className="closing-banner-content">
-                <blockquote className="closing-statement-quote">
-                  &ldquo;We are Responsible Individuals — who believe change begins with us.&rdquo;
-                </blockquote>
-                <span className="closing-statement-attribution">
-                  The Foundational Pledge of Our Community
-                </span>
-              </div>
-            </div>
-
-            {/* Link to About Us Page */}
+            {/* Anchor to Leadership Section on About Page */}
             <div className="our-story-cta">
-              <Link to="/about" className="story-read-more-link">
-                <span>Read more about our leadership and journey</span>
+              <a href="#leadership" className="story-read-more-link">
+                <span>Meet our leadership team</span>
                 <ArrowRight size={16} />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -206,15 +179,17 @@ export default function OurStorySection() {
 
       <style>{`
         .our-story-section {
-          background-color: transparent;
-          padding: 6.5rem 0;
+          background-color: #FDFBF7;
+          padding: 5.25rem 0;
           position: relative;
           overflow: hidden;
+          border-top: 1px solid rgba(226, 232, 240, 0.7);
+          border-bottom: 1px solid rgba(226, 232, 240, 0.7);
         }
 
         .our-story-header {
           text-align: center;
-          margin-bottom: 3.75rem;
+          margin-bottom: 3rem;
           opacity: 0;
           transform: translateY(24px);
           transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -229,20 +204,20 @@ export default function OurStorySection() {
           display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          background: rgba(16, 185, 129, 0.1);
-          border: 1px solid rgba(16, 185, 129, 0.28);
-          color: #047857;
+          background: #F0FDFA;
+          border: 1px solid rgba(15, 118, 110, 0.28);
+          color: #0F766E;
           padding: 0.38rem 1.15rem;
           border-radius: var(--radius-pill, 9999px);
           font-size: 0.82rem;
           font-weight: 800;
           letter-spacing: 0.09em;
           text-transform: uppercase;
-          margin-bottom: 1.25rem;
+          margin-bottom: 1rem;
         }
 
         .text-emerald {
-          color: #10B981;
+          color: #0F766E;
         }
 
         .text-saffron {
@@ -251,10 +226,10 @@ export default function OurStorySection() {
 
         .our-story-title {
           font-family: var(--font-heading);
-          font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+          font-size: clamp(2.1rem, 3.8vw, 3.1rem);
           font-weight: 800;
           color: var(--charcoal-900, #0F172A);
-          letter-spacing: -0.03em;
+          letter-spacing: -0.025em;
           line-height: 1.15;
           margin: 0;
         }
@@ -462,69 +437,6 @@ export default function OurStorySection() {
           line-height: 1.7;
           color: var(--slate-700, #334155);
           margin: 0;
-        }
-
-        /* Closing Statement — Special Visual Emphasis Banner */
-        .our-story-closing-banner {
-          background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-          color: #FFFFFF;
-          border-radius: 20px;
-          padding: 2rem 2.25rem;
-          display: flex;
-          align-items: flex-start;
-          gap: 1.5rem;
-          box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
-          border: 1px solid rgba(245, 158, 11, 0.25);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .our-story-closing-banner::after {
-          content: '';
-          position: absolute;
-          top: -30px;
-          right: -30px;
-          width: 120px;
-          height: 120px;
-          background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
-          border-radius: 50%;
-          pointer-events: none;
-        }
-
-        .closing-quote-icon-wrap {
-          flex-shrink: 0;
-          width: 48px;
-          height: 48px;
-          border-radius: 12px;
-          background: rgba(245, 158, 11, 0.18);
-          border: 1px solid rgba(245, 158, 11, 0.35);
-          color: var(--primary-saffron, #F59E0B);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .closing-banner-content {
-          flex-grow: 1;
-        }
-
-        .closing-statement-quote {
-          font-family: var(--font-heading);
-          font-size: clamp(1.15rem, 1.75vw, 1.45rem);
-          font-weight: 800;
-          color: #FFFFFF;
-          line-height: 1.38;
-          margin: 0 0 0.65rem 0;
-          letter-spacing: -0.015em;
-        }
-
-        .closing-statement-attribution {
-          display: inline-block;
-          font-size: 0.8rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--primary-saffron, #F59E0B);
         }
 
         .our-story-cta {

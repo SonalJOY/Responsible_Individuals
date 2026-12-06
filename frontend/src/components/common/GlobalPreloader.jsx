@@ -75,8 +75,11 @@ export default function GlobalPreloader({
 
         {/* NGO Brand Identity */}
         <div className="ri-preloader-brand" aria-hidden="true">
-          <span className="ri-preloader-brand-title">Responsible</span>
-          <span className="ri-preloader-brand-subtitle">Individuals</span>
+          <span className="ri-preloader-brand-name">
+            <span className="ri-preloader-brand-title">Responsible</span>{' '}
+            <span className="ri-preloader-brand-subtitle">Individuals</span>
+          </span>
+          <span className="ri-preloader-brand-tagline">Touching Lives!</span>
         </div>
 
         {/* Short Inspirational Quote */}
